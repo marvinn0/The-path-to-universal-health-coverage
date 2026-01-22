@@ -1,5 +1,7 @@
 # Load ggplot2 for visualization
 library(ggplot2)
+library(tidyr)
+library(dplyr)
 
 # Data extracted from Table 2 for KENYA (weighted counts) 
 # Education: None/Primary vs. Secondary vs. Post-secondary
@@ -11,30 +13,34 @@ kenya_data <- data.frame(
 )
 
 # Reshape data for plotting (Pivot Longer)
-library(tidyr)
-kenya_long <- pivot_longer(kenya_data, cols = -Education, names_to = "Status", values_to = "Count")
+kenya_long <- kenya_data %>% pivot_longer(cols = -Education, names_to = "Status", values_to = "Count") %>%
+  group_by(Education) %>%
+  mutate(Percent = (Count / sum(Count)) * 100) %>%
+  ungroup()
 
 #factoring our labels to avoid alphabetical order sorting
 kenya_long$Education <- factor(kenya_long$Education, 
                                levels = c("None/Primary", "Secondary", "Post-secondary"))
 
 # Create the plot
-ggplot(kenya_long, aes(Education, Count, fill = Status)) +
+ggplot(kenya_long, aes(Education, Percent, fill = Status)) +
   geom_col(position = "dodge") +
   theme_classic() +
-  theme(
-    plot.subtitle = element_text(face = "plain", color = "gray30", size = 12),
-    plot.caption = element_text(hjust = 0, face = "plain", size = 8, color = "gray50")
-  ) +
   labs(
     title = "Health Insurance Coverage in Kenya by Education Level",
-    subtitle = "How the level of education affects health coverage seeking behavior",
-    caption = "Data source: Odipo et al. (2024), The Lancet Global Health",
+    subtitle = "Higher education levels correlate with significantly higher insurance uptake",
+    caption = "Data source: Odipo et al. (2024), The Lancet Global Health\nChart by: github.com/marvinn0",
     x = NULL,
-    y = NULL,
+    y = "Percentage",
     fill = "Insurance Status"
   ) +
   scale_fill_manual(
     labels = c("Private Insurance.", "Public Insurance.", "Uninsured."),
     values = c("#F78311", "#5EB76B", "#E2E2DC")
-    )
+    ) +
+  theme(
+    plot.title = element_text(face = "bold", color = "black"),
+    plot.subtitle = element_text(face = "plain", color = "gray30"),
+    plot.caption = element_text(hjust = 0, size = 8, color = "gray50"),
+    plot.caption.position = "plot"
+  )
