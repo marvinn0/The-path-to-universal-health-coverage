@@ -1,27 +1,44 @@
-## Health Insurance Coverage Analysis (Kenya)
+# The Path to Universal Health Coverage — Kenya
 
-##### An analysis of how education levels influence health insurance uptake in Kenya, based on weighted respondent counts.
+### Does education determine who gets insured?
 
-## 📊 Visualization
+Data from Odipo et al. (2024) in *The Lancet Global Health* suggests it does — and the gap is striking.
 
-![Health Insurance Plot](plot.png)
+---
 
-## 💡 Key Insights
+## The Story in Two Charts
 
--   **The Education Gap**: Respondents with **Post-secondary** education show significantly higher insurance uptake compared to those with None or Primary education.
--   **Uninsured Population**: The percentage of uninsured individuals drops drastically as the level of education increases.
--   **Storytelling**: This chart highlights the correlation between educational attainment and health coverage seeking behavior.
+The first chart shows raw respondent counts by education level and insurance status. The pattern is visible — the uninsured bar shrinks as education rises — but the differing group sizes make it hard to say *how much*.
 
-## 🛠️ Built With
+![Health Insurance Coverage — Raw Counts](plot_counts.png)
 
--   **R** - Statistical computing and graphics.
--   **ggplot2** - Data visualization.
--   **dplyr & tidyr** - Data manipulation and reshaping.
+The second chart normalises by group size, revealing the full picture: among Kenyans with no or primary education, **76% are uninsured**. Among those with post-secondary education, that figure falls to just **31%** — more than halved.
 
-## 📖 Data Source
+![Health Insurance Coverage — Percentages](plot_percentages.png)
 
-Data extracted from **Table 2** for Kenya: *Odipo et al. (2024), The Lancet Global Health*.
+---
 
-## 👤 Author
+## Key Insight
 
-**Marvin** - [\@marvinn0](https://github.com/marvinn0)
+> The uninsured rate more than halves between the lowest and highest education groups — from 76% to 31%.
+
+This is not merely a reflection of sample size differences. It points to a structural relationship between educational attainment and health insurance uptake, likely mediated by income, employment type, and awareness of available schemes.
+
+---
+
+## Data Source
+
+Extracted from **Table 2** (Kenya, weighted counts):
+Odipo et al. (2024), *The Lancet Global Health*.
+
+---
+
+## Built With
+
+- **R** — Statistical computing
+- **ggplot2** — Visualisation
+- **dplyr & tidyr** — Data wrangling
+
+---
+
+**Author:** Marvin — [@marvinn0](https://github.com/marvinn0)
